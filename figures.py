@@ -6,7 +6,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
-plt.style.use(ROOT / "book.mplstyle")
+plt.style.use(ROOT / "bibliometric.mplstyle")
 OUT = ROOT / "figures"
 OUT.mkdir(exist_ok=True)
 
@@ -37,7 +37,7 @@ n = np.arange(1, 11)
 ax.bar(n, 100 / n**2, width=.65, color="black")
 ax.set(xlabel="Кількість публікацій на автора",
        ylabel="Відносна кількість авторів", xticks=n, ylim=(0, 112))
-note(ax, "Багато авторів\\nоднієї публікації", (1.35, 92), (3, 89))
+note(ax, "Багато авторів\nоднієї публікації", (1.35, 92), (3, 89))
 note(ax, "Дедалі менше авторів", (7, 2.1), (5, 37))
 save(fig, ax, "01_lotka")
 
@@ -79,5 +79,5 @@ for x, y in zip(k,2**k):
 ax.set(xlabel="Час (періоди подвоєння)",
        ylabel="Відносний обсяг літератури", xticks=k,
        ylim=(0,18), xlim=(-.15,4.3))
-note(ax, "За рівні проміжки часу\\nобсяг подвоюється", (3.25,2**3.25), (.3,12))
+note(ax, "За рівні проміжки часу\nобсяг подвоюється", (3.25,2**3.25), (.3,12))
 save(fig, ax, "04_price")

@@ -1,26 +1,34 @@
 # Bibliometric laws — visualisations
 
-Black-and-white educational visualisations of classical bibliometric regularities, created with Python and Matplotlib. Figure labels and notebook explanations are in Ukrainian.
+Black-and-white illustrations of classical bibliometric regularities using Python and Matplotlib. The plots, annotations, and Jupyter Notebook are in Ukrainian.
 
-## Included
+## What is included?
 
-- **Lotka's law** — inverse-square model of author productivity.
-- **Bradford's law** — illustrative journal zones with equal numbers of relevant articles (2:6:18 journals).
-- **Zipf's law** — idealised word rank–frequency relation.
-- **Price's exponential growth** — a conceptual model of doubling scientific literature over equal periods.
+1. **Lotka's law:** theoretical inverse-square model of author productivity.
+2. **Bradford's law:** illustrative journal zones (2:6:18 journals), each containing the same number of relevant articles.
+3. **Zipf's law:** idealised rank–frequency relation for words.
+4. **Price's exponential growth:** a conceptual example of the doubling of scientific literature over equal periods.
 
-These are **theoretical illustrations, not empirical observations**. The laws describe idealised patterns and do not necessarily fit every dataset, field, or historical period.
+**Important:** These plots use idealised theoretical relationships, not observed data. Real scholarly distributions can differ from these simple models.
 
-## Reproduce the figures
+## Run locally
 
-1. Install Python 3 and the dependencies: `pip install -r requirements.txt`.
-2. Open `bibliometric_laws_ua.ipynb` in Jupyter and run the cells.
-3. The notebook creates `book.mplstyle` and exports images to `figures/` (SVG and PNG at 600 dpi).
+Install Python 3 and Jupyter, then:
 
-Alternatively, run `python figures.py` from the repository root.
+```bash
+pip install -r requirements.txt
+jupyter notebook bibliometric_laws_ua.ipynb
+```
 
-The visual style uses monochrome plotting, restrained hand-drawn accents on annotations and axes, and precise data geometry. The figures are supplied in editable vector (SVG) and raster (PNG) formats.
+Run the notebook cells in order. Alternatively, generate all figures at once:
 
-## Notes
+```bash
+python figures.py
+```
 
-The Zipf, Lotka, Bradford and Price examples are intentionally simplified to explain their basic logic, rather than to estimate parameters from observations.
+- **`bibliometric_laws_ua.ipynb`** — editable Ukrainian notebook.
+- **`figures.py`** — standalone generator of all four figures.
+- **`bibliometric.mplstyle`** — consistent monochrome Matplotlib style.
+- **`figures/`** — generated SVG (vector) and PNG (600 dpi) files, when available.
+
+Only decorative arrows and axes have a subtle hand-drawn effect; plotted values retain precise geometry.

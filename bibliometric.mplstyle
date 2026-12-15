@@ -1,0 +1,25 @@
+font.family: sans-serif
+font.sans-serif: DejaVu Sans
+font.size: 11
+figure.figsize: 6.3, 3.8
+figure.facecolor: white
+axes.facecolor: white
+axes.edgecolor: black
+axes.labelcolor: black
+axes.spines.top: False
+axes.spines.right: False
+axes.linewidth: 0.9
+axes.grid: False
+text.color: black
+xtick.color: black
+ytick.color: black
+xtick.major.size: 3
+ytick.major.size: 3
+lines.color: black
+lines.linewidth: 1.8
+patch.edgecolor: black
+patch.facecolor: white
+svg.fonttype: path
+savefig.dpi: 600
+savefig.bbox: tight
+savefig.pad_inches: 0.15

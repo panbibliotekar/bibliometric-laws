@@ -81,3 +81,33 @@ ax.set(xlabel="Час (періоди подвоєння)",
        ylim=(0,18), xlim=(-.15,4.3))
 note(ax, "За рівні проміжки часу\nобсяг подвоюється", (3.25,2**3.25), (.3,12))
 save(fig, ax, "04_price")
+
+# Лоренц і Джині: умовні 100 публікацій, не емпіричні дані.
+citations = np.repeat([0, 1, 3, 16], 25)
+citations = np.sort(citations)
+p = np.arange(len(citations) + 1) / len(citations)
+L = np.r_[0, np.cumsum(citations)] / citations.sum()
+gini = 1 - np.sum(np.diff(p) * (L[1:] + L[:-1]))
+
+fig, ax = plt.subplots(figsize=(6.3, 4.6))
+ax.fill_between(p*100, L*100, p*100, facecolor="white",
+                edgecolor="0.65", hatch="///", linewidth=0)
+ax.plot(p*100, p*100, "--", color="black", lw=1.2)
+ax.plot(p*100, L*100, color="black", lw=2)
+for share in [50, 75]:
+    value = np.interp(share/100, p, L)*100
+    ax.plot([share, share, 0], [0, value, value],
+            color="0.4", linestyle=":", lw=1)
+    ax.scatter(share, value, color="black", s=20, zorder=4)
+    ax.annotate(f"{share}% → {value:.0f}%", (share, value),
+                xytext=(7, -12), textcoords="offset points", fontsize=10)
+ax.text(8, 54, "Лінія цілковитої\nрівності", fontsize=10)
+note(ax, "Крива Лоренца", (85, np.interp(.85,p,L)*100), (48, 78))
+ax.text(48, 32, f"Джині = {gini:.3f}".replace(".", ","), fontsize=10,
+        bbox=dict(facecolor="white", edgecolor="none", pad=2))
+ax.set(xlabel="Накопичена частка публікацій, %",
+       ylabel="Накопичена частка цитувань, %",
+       xlim=(0,100), ylim=(0,100),
+       xticks=[0,25,50,75,100], yticks=[0,5,20,50,75,100])
+ax.set_aspect("equal", adjustable="box")
+save(fig, ax, "05_lorenz_gini")

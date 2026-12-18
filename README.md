@@ -9,6 +9,8 @@ Black-and-white illustrations of classical bibliometric regularities using Pytho
 3. **Zipf's law:** idealised rank–frequency relation for words.
 4. **Price's exponential growth:** a conceptual example of the doubling of scientific literature over equal periods.
 
+5. **Lorenz curve and Gini coefficient:** citation inequality illustrated using 100 synthetic publications.
+
 **Important:** These plots use idealised theoretical relationships, not observed data. Real scholarly distributions can differ from these simple models.
 
 ## Run locally
@@ -27,7 +29,7 @@ python figures.py
 ```
 
 - **`bibliometric_laws_ua.ipynb`** — editable Ukrainian notebook.
-- **`figures.py`** — standalone generator of all four figures.
+- **`figures.py`** — standalone generator of all five figures.
 - **`bibliometric.mplstyle`** — consistent monochrome Matplotlib style.
 - **`figures/`** — generated SVG (vector) and PNG (600 dpi) files, when available.
 
